@@ -1,0 +1,20 @@
+<div class="ff-nav-wrap">
+    <nav class="ff-nav" aria-label="Primary navigation">
+        <a href="/home" class="ff-brand">
+            <span class="ff-brand-mark">B</span>
+            <span>BlogBridges</span>
+        </a>
+
+        <div class="ff-nav-links">
+            <a href="/home" class="ff-nav-link {% if active_page == 'home' %}is-active{% endif %}">Journal</a>
+            <a href="/mypost" class="ff-nav-link {% if active_page == 'mypost' %}is-active{% endif %}">My Posts</a>
+            <a href="/newpost" class="ff-nav-link {% if active_page == 'newpost' %}is-active{% endif %}">Write</a>
+        </div>
+
+        <div class="ff-nav-actions">
+            <span class="ff-nav-divider" aria-hidden="true"></span>
+            <a href="/signout" class="ff-nav-link">Sign out</a>
+            <a href="/newpost" class="ff-btn ff-btn-primary ff-btn-sm">New Post</a>
+        </div>
+    </nav>
+</div>

@@ -1,58 +1,110 @@
 {% extends 'blog/base.html' %}
-{% block content %}
-{% load static %}
-<div class="container custom-container">
-    <nav class="navbar navbar-expand-lg navbar-light bg-light w-100" >
-        
-        
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+{% block title %}BlogBridges — Quiet Editorial Journal{% endblock %}
 
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav mr-auto ">
-                <li><a href="/home"><img  class="w-50 "  src="{% static 'image/pho.png' %}" alt=""></a></li>
-               
-            </ul>
-            <form class="form-inline my-2 my-lg-0">
-                <div class="dropdown">
-                    <button class="btn btn-outline-primary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                      Profile
-                    </button>
-                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                      <a class="dropdown-item" href="/newpost">New Post</a>
-                      <a class="dropdown-item" href="/mypost">My Posts</a>
-                      <a class="dropdown-item" href="/signout">Sign Out</a>
+{% block content %}
+{% include 'blog/_nav.html' with active_page='home' %}
+
+<header class="ff-hero">
+    <div class="ff-container">
+        <div class="ff-hero-inner">
+            <div class="ff-eyebrow">Editorial Journal &middot; Community Dispatches</div>
+            <h1 class="ff-display">Ideas worth reading, set on warm paper.</h1>
+            <p class="ff-hero-sub">
+                A quiet space for long-form notes, product dispatches, and thoughtful writing from every contributor.
+            </p>
+            <div class="ff-hero-cta">
+                <a href="/newpost" class="ff-btn ff-btn-primary">Write a post</a>
+                <a href="/mypost" class="ff-btn ff-btn-secondary">View my posts</a>
+            </div>
+
+            <div class="ff-floating-strip">
+                <div class="ff-file-card">
+                    <span class="ff-file-icon ff-file-icon--green">E</span>
+                    <div>
+                        <div class="ff-file-title">editorial_notes<span class="ff-file-ext">.md</span></div>
                     </div>
-                  </div>
-            </form>
+                </div>
+                <div class="ff-file-card">
+                    <span class="ff-file-icon ff-file-icon--orange">D</span>
+                    <div>
+                        <div class="ff-file-title">weekly_digest<span class="ff-file-ext">.journal</span></div>
+                    </div>
+                </div>
+                <div class="ff-file-card">
+                    <span class="ff-file-icon ff-file-icon--purple">A</span>
+                    <div>
+                        <div class="ff-file-title">author_archive<span class="ff-file-ext">.txt</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="ff-gradient-band" aria-hidden="true"></div>
+
+<main class="ff-section">
+    <div class="ff-container">
+        <div class="ff-section-header">
+            <div>
+                <h2 class="ff-heading">Latest dispatches</h2>
+            </div>
+            <div class="ff-step-bar" role="navigation" aria-label="Feed views">
+                <a href="/home" class="ff-step-item is-active">All Posts</a>
+                <span class="ff-step-sep" aria-hidden="true"></span>
+                <a href="/mypost" class="ff-step-item">My Posts</a>
+                <span class="ff-step-sep" aria-hidden="true"></span>
+                <a href="/newpost" class="ff-step-item">Compose</a>
+            </div>
         </div>
 
-    </nav>
-    <br><br>
-    <div class="container custom-container" style="max-width: 1350px; ">
-        {% for post in posts %}
-        <article class="media content-section">
-
-            <div class="media-body" style="border: 1px solid black; padding: 23px; margin-bottom: 10px;">
-                <div class="article-metadata">
-                    <!-- <h3 aligh="left">{{ post.author }} </h3>
-                    <h5 aligh="right">{{ post.date_posted|date:"F d, Y" }}</h5> -->
-                    <h1 class="text-uppercase" style="text-align:left;float:left; color: #000000;">{{ post.author }}</h1>
-                    <h5 style="text-align:right;float:right;">{{ post.date_posted|date:"F d, Y" }}</h5>
-                    <hr style="clear:both;" />
-
+        <div class="ff-post-list">
+            {% for post in posts %}
+            <article class="ff-post-card">
+                <div class="ff-post-meta">
+                    <div class="ff-author-group">
+                        <span class="ff-author-avatar">{{ post.author|slice:":1" }}</span>
+                        <span class="ff-author-name">{{ post.author }}</span>
+                        <span class="ff-tag-chip">.post</span>
+                    </div>
+                    <time class="ff-post-date">{{ post.date_posted|date:"F d, Y" }}</time>
                 </div>
-                <h3>{{ post.title }}</h3>
-                <p class="article-content">{{ post.content }}</p>
-                <br><br>
+                <h3 class="ff-post-title">{{ post.title }}</h3>
+                <p class="ff-post-body">{{ post.content }}</p>
+            </article>
+            {% empty %}
+            <div class="ff-empty-state">
+                <h3 class="ff-subheading" style="margin-bottom: 12px;">No dispatches published yet</h3>
+                <p class="ff-meta-count" style="margin-bottom: 24px;">Start the journal by publishing the first article.</p>
+                <a href="/newpost" class="ff-btn ff-btn-primary">Write the first post</a>
             </div>
-        </article>
-        {% endfor %}
+            {% endfor %}
+        </div>
+
+        <section class="ff-quote-card" aria-label="Editorial note">
+            <div class="ff-author-group">
+                <span class="ff-author-name">BlogBridges Editorial</span>
+                <span class="ff-tag-chip">manifesto</span>
+            </div>
+            <blockquote class="ff-quote-text">
+                &ldquo;Good writing deserves the quietness of printed paper—clear rules, generous margins, and zero distractions.&rdquo;
+            </blockquote>
+            <div class="ff-quote-metrics">
+                <div class="ff-metric-row">
+                    <div>
+                        <div class="ff-metric-val">{{ posts|length }}</div>
+                        <div class="ff-metric-label">Published dispatches</div>
+                    </div>
+                    <div>
+                        <div class="ff-metric-val">1200px</div>
+                        <div class="ff-metric-label">Editorial reading measure</div>
+                    </div>
+                </div>
+                <a href="/newpost" class="ff-btn ff-btn-ghost ff-btn-sm">Contribute &rarr;</a>
+            </div>
+        </section>
     </div>
-</div>
+</main>
 
-
-
+{% include 'blog/_footer.html' %}
 {% endblock %}
